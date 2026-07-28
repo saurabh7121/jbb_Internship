@@ -37,6 +37,7 @@ $routes->group('api/v1', function($routes) {
     $routes->group('admin', ['filter' => 'auth:admin,manager'], function($routes) {
         $routes->get('dealers/applications', 'Admin\RfqAdminController::listDealerApplications');
         $routes->post('dealers/applications/(:num)/resolve', 'Admin\RfqAdminController::resolveApplication/$1');
+        $routes->get('rfqs', 'Admin\RfqAdminController::listAllRfqs');
         $routes->post('rfqs/(:num)/quote', 'Admin\RfqAdminController::submitRfqQuote/$1');
 
         // CMS Admin CRUD endpoints

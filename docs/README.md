@@ -7,12 +7,35 @@ This documentation is designed to act as a **Software Design Document (SDD)** an
 
 ---
 
+### 📸 Storefront Screenshots
+Below are screenshots demonstrating our premium glassmorphic dark-mode design system:
+
+| Homepage Storefront | B2B Wholesale Portal |
+| :---: | :---: |
+| ![Homepage Storefront](../Images/main.png) | ![B2B Wholesale Portal](../Images/Wholesale.png) |
+
+| Shopping Cart | Mobile Responsive Dock |
+| :---: | :---: |
+| ![Shopping Cart](../Images/cart.png) | ![Mobile Responsive Dock](../Images/mobile.png) |
+
+---
+
 ### 🛠️ Technology Stack
 *   **Frontend**: React.js, React Router, Axios, Tailwind CSS (for modern UI layout and responsive design).
 *   **Backend**: PHP (v8.1+), CodeIgniter 4 (MVC Framework for robust REST API design).
 *   **Database**: MySQL (optimized for relational integrity and transactional reliability).
 *   **Admin Panel**: Custom Content Management System (CMS) integrated with React for administrative workflows.
 *   **Architecture**: Decoupled Client-Server (`Frontend → REST API → CodeIgniter Backend → MySQL Database`).
+
+---
+
+### 🔑 Default Credentials (Development)
+For local testing and validation, use these default seeded credentials to access the **Admin Portal**:
+*   **Administrator Email**: `admin@hardware.local`
+*   **Password**: `AdminPass321`
+*   **Role**: `super_admin`
+
+For instructions on editing these credentials, refer to Method 1 & 2 inside the deployment guide.
 
 ---
 

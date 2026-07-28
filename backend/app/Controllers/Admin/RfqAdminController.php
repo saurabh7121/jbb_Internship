@@ -162,4 +162,38 @@ class RfqAdminController extends ResourceController
             'message' => 'Custom wholesale pricing quotes submitted successfully'
         ]);
     }
+
+    /**
+     * Retrieve all wholesale RFQs.
+     * GET /api/v1/admin/rfqs
+     */
+    public function listAllRfqs()
+    {
+        $db = \Config\Database::connect();
+
+        $rfqs = $db->table('rfqs')
+            ->select('rfqs.*, customers.first_name, customers.last_name, customers.company_name, users.email')
+            ->join('customers', 'customers.id = rfqs.customer_id')
+            ->join('users', 'users.id = customers.user_id')
+            ->orderBy('rfqs.created_at', 'DESC')
+            ->get()
+            ->getResult();
+
+        // Populate items for each RFQ
+        foreach ($rfqs as $rfq) {
+            $rfq->items = $db->table('rfq_items')
+                ->select('rfq_items.*, products.name as product_name, products.sku')
+                ->join('products', 'products.id = rfq_items.product_id')
+                ->where('rfq_items.rfq_id', $rfq->id)
+                ->get()
+                ->getResult();
+        }
+
+        return $this->respond([
+            'status' => 'success',
+            'data'   => [
+                'rfqs' => $rfqs
+            ]
+        ]);
+    }
 }
